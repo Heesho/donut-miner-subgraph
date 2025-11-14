@@ -1,63 +1,32 @@
-type Miner__Mined @entity(immutable: true) {
-  id: Bytes!
-  sender: Bytes! # address
-  miner: Bytes! # address
-  price: BigInt! # uint256
-  uri: String! # string
-  blockNumber: BigInt!
-  blockTimestamp: BigInt!
-  transactionHash: Bytes!
+type Miner @entity(immutable: false) {
+  id: ID!
+  epochId: BigInt!
+  revenue: BigDecimal!
+  minted: BigDecimal!
 }
 
-type Miner__MinerFee @entity(immutable: true) {
-  id: Bytes!
-  miner: Bytes! # address
-  amount: BigInt! # uint256
-  blockNumber: BigInt!
-  blockTimestamp: BigInt!
-  transactionHash: Bytes!
+type Account @entity(immutable: false) {
+  id: ID!
+  spent: BigDecimal!
+  earned: BigDecimal!
+  mined: BigDecimal!
+  glazes: [Glaze!]! @derivedFrom(field: "account")
 }
 
-type Miner__Minted @entity(immutable: true) {
-  id: Bytes!
-  miner: Bytes! # address
-  amount: BigInt! # uint256
-  blockNumber: BigInt!
-  blockTimestamp: BigInt!
-  transactionHash: Bytes!
+type Shop @entity(immutable: false) {
+  id: ID!
+  earned: BigDecimal!
+  glazes: [Glaze!]! @derivedFrom(field: "shop")
 }
 
-type Miner__ProviderFee @entity(immutable: true) {
-  id: Bytes!
-  provider: Bytes! # address
-  amount: BigInt! # uint256
-  blockNumber: BigInt!
-  blockTimestamp: BigInt!
-  transactionHash: Bytes!
-}
-
-type Miner__TreasuryFee @entity(immutable: true) {
-  id: Bytes!
-  treasury: Bytes! # address
-  amount: BigInt! # uint256
-  blockNumber: BigInt!
-  blockTimestamp: BigInt!
-  transactionHash: Bytes!
-}
-
-type Miner__TreasurySet @entity(immutable: true) {
-  id: Bytes!
-  treasury: Bytes! # address
-  blockNumber: BigInt!
-  blockTimestamp: BigInt!
-  transactionHash: Bytes!
-}
-
-type OwnershipTransferred @entity(immutable: true) {
-  id: Bytes!
-  previousOwner: Bytes! # address
-  newOwner: Bytes! # address
-  blockNumber: BigInt!
-  blockTimestamp: BigInt!
-  transactionHash: Bytes!
+type Glaze @entity(immutable: false) {
+  id: ID!
+  account: Account!
+  shop: Shop!
+  uri: String!
+  startTime: BigInt!
+  initPrice: BigDecimal!
+  mined: BigDecimal!
+  spent: BigDecimal!
+  earned: BigDecimal!
 }

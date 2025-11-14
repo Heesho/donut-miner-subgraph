@@ -8,21 +8,18 @@ dataSources:
     name: Miner
     network: base
     source:
-      address: "0x9Bea9c75063095ba8C6bF60F6B50858B140bF869"
+      address: "0xF69614F4Ee8D4D3879dd53d5A039eB3114C794F6"
       abi: Miner
-      startBlock: 37499778
+      startBlock: 37882270
     mapping:
       kind: ethereum/events
       apiVersion: 0.0.9
       language: wasm/assemblyscript
       entities:
-        - Miner__Mined
-        - Miner__MinerFee
-        - Miner__Minted
-        - Miner__ProviderFee
-        - Miner__TreasuryFee
-        - Miner__TreasurySet
-        - OwnershipTransferred
+        - Miner
+        - Account
+        - Shop
+        - Glaze
       abis:
         - name: Miner
           file: ./abis/Miner.json
@@ -39,6 +36,4 @@ dataSources:
           handler: handleMiner__TreasuryFee
         - event: Miner__TreasurySet(indexed address)
           handler: handleMiner__TreasurySet
-        - event: OwnershipTransferred(indexed address,indexed address)
-          handler: handleOwnershipTransferred
       file: ./src/miner.ts
